@@ -1,0 +1,611 @@
+/* Основной фон */
+.stApp {
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255, 226, 154, 0.24),
+            transparent 34%
+        ),
+        linear-gradient(
+            180deg,
+            #fffaf2 0%,
+            #f8f1e7 100%
+        );
+}
+
+/* Центральная область */
+.block-container {
+    max-width: 860px;
+    padding-top: 2.2rem;
+    padding-bottom: 4rem;
+}
+
+/* Основной заголовок */
+h1 {
+    color: #332b27;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+/* Заголовки заданий */
+h2,
+h3,
+h4 {
+    color: #44352e;
+}
+
+/* Обычный текст */
+p,
+label,
+.stMarkdown {
+    color: #443c38;
+}
+
+/* Карточки метрик */
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #eadbc9;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 8px 24px rgba(90, 62, 42, 0.08);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #735c4d;
+}
+
+[data-testid="stMetricValue"] {
+    color: #342925;
+    font-weight: 700;
+}
+
+/* Кнопки ответов */
+.stButton > button {
+    min-height: 3.5rem;
+    border: 1px solid #d9c5b3;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #3c302b;
+    font-weight: 600;
+    text-align: left;
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.stButton > button:hover {
+    border-color: #b87c4c;
+    color: #7a4525;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(110, 74, 48, 0.12);
+}
+
+.stButton > button:focus {
+    border-color: #9c6339;
+    box-shadow: 0 0 0 0.2rem rgba(156, 99, 57, 0.15);
+}
+
+/* Раскрывающаяся подсказка */
+[data-testid="stExpander"] {
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid #e2d1bf;
+    border-radius: 14px;
+}
+
+/* Блок Господина Ли */
+[data-testid="stAlert"] {
+    border-radius: 16px;
+}
+
+/* Прогресс */
+.stProgress > div > div > div > div {
+    background-color: #ad6c3d;
+}
+
+/* Разделители */
+hr {
+    border-color: #e5d7c8;
+}
+
+/* Китайская фраза */
+.chinese-card {
+    margin: 0.8rem 0 1rem;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid #dfc9b4;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 28px rgba(83, 56, 39, 0.08);
+    text-align: center;
+}
+
+.chinese-card .phrase {
+    color: #322824;
+    font-size: 2.2rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.chinese-card .context {
+    margin-top: 0.6rem;
+    color: #7b675b;
+    font-size: 0.96rem;
+}
+
+/* Подпись под названием */
+.game-subtitle {
+    margin-top: -0.7rem;
+    color: #806f64;
+    font-size: 1.02rem;
+}
+
+/* Мобильная версия */
+@media (max-width: 640px) {
+    .block-container {
+        padding-top: 1.2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .chinese-card .phrase {
+        font-size: 1.8rem;
+    }
+}
+
+/* Изображения персонажей */
+[data-testid="stImage"] img {
+    border-radius: 22px;
+    border: 1px solid #e2d1bf;
+    box-shadow: 0 10px 24px rgba(83, 56, 39, 0.10);
+}
+
+/* Верхняя строка с героями */
+[data-testid="stHorizontalBlock"] {
+    align-items: center;
+}
+
+.hero-text {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 170px;
+}
+
+.hero-title {
+    margin: 0;
+    color: #2f2d3d;
+    font-size: 3.7rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.hero-subtitle {
+    margin-top: 0.8rem;
+    margin-bottom: 0;
+    color: #7e6d63;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.hero-avatar {
+    display: flex;
+    align-items: center;
+}
+
+.hero-avatar-left {
+    justify-content: flex-start;
+}
+
+.hero-avatar-right {
+    justify-content: flex-end;
+}
+
+.hero-avatar img {
+    display: block;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 1px solid #e2d1bf;
+    box-shadow: 0 10px 24px rgba(83, 56, 39, 0.10);
+}
+
+.pack-heading {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.pack-heading h2 {
+    margin-bottom: 0.35rem;
+}
+
+.pack-heading p {
+    margin: 0;
+    color: #806f64;
+}
+
+.pack-card {
+    min-height: 285px;
+    margin-bottom: 0.8rem;
+    padding: 1.35rem 1.15rem;
+    border: 1px solid #dfc9b4;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 28px rgba(83, 56, 39, 0.08);
+    text-align: center;
+}
+
+.pack-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(83, 56, 39, 0.12);
+}
+
+.pack-icon {
+    margin-bottom: 0.65rem;
+    font-size: 2.6rem;
+}
+
+.pack-card h3 {
+    min-height: 3.2rem;
+    margin-bottom: 0.65rem;
+}
+
+.pack-card p {
+    min-height: 6.5rem;
+    color: #77665c;
+    line-height: 1.5;
+}
+
+.pack-card span {
+    color: #a0643c;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .pack-card {
+        min-height: auto;
+    }
+
+    .pack-card h3,
+    .pack-card p {
+        min-height: auto;
+    }
+}
+
+.menu-wallet {
+    margin: 0 auto 1.4rem;
+    text-align: center;
+    color: #806f64;
+    font-size: 1.05rem;
+}
+
+.menu-wallet strong {
+    color: #a0643c;
+    font-size: 1.2rem;
+}
+
+.pack-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: auto;
+}
+
+.pack-status {
+    color: #806f64;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pack-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.best-score {
+    white-space: nowrap;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.pack-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pack-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto 1.5rem;
+    font-size: 3.2rem;
+    line-height: 1;
+}
+
+.pack-card h3 {
+    width: 100%;
+    margin: 0 0 1.4rem;
+    text-align: center;
+}
+
+.pack-card p {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pack-meta {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pack-card {
+    min-height: 340px;
+    padding: 1.6rem 1.8rem;
+}
+
+.pack-card {
+    min-height: 420px;
+    padding: 2rem 2.2rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pack-icon {
+    width: 100%;
+    margin: 0 auto 0.8rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 3.3rem;
+    line-height: 1;
+}
+
+.pack-card h3 {
+    width: 100%;
+    margin: 0 0 0.8 rem;
+
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.25;
+}
+
+.pack-card p {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+
+    text-align: center;
+    font-size: 1.12rem;
+    line-height: 1.55;
+}
+
+.pack-meta {
+    width: 100%;
+    margin-top: 1.4rem;
+    padding-top: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+
+    text-align: center;
+    font-size: 1rem;
+}
+
+.pack-card {
+    min-height: 280px;
+    padding: 1.6rem 1.8rem;
+}
+
+.pack-icon {
+    margin: 0 auto 0.8rem;
+}
+
+.pack-card h3 {
+    margin: 0 0 1.2rem;
+}
+
+.pack-meta {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.pack-card {
+    min-height: 250px;
+    padding: 1.5rem 1.6rem;
+
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    text-align: center;
+}
+
+.pack-icon {
+    margin: 0 auto 0.6rem;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.pack-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.pack-meta {
+    align-self: end;
+    margin-top: 1.2rem;
+    padding-top: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.pack-title {
+    width: 100%;
+    margin: 0 0 1.8rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.pack-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.pack-card {
+    min-height: 260px;
+    padding: 1.8rem 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.pack-title {
+    width: 100%;
+    margin: 0 0 2rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+
+    font-size: 1.55rem !important;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.pack-title-icon {
+    font-size: 2.4rem !important;
+    line-height: 1;
+}
+
+.pack-meta {
+    width: 100%;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.pack-card .pack-title {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 2rem !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+
+    transform: none !important;
+}
+
+.pack-card {
+    min-height: 250px;
+    padding: 1.8rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.pack-meta {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+
+    text-align: center;
+}
+
+.pack-card {
+    min-height: 190px !important;
+    padding: 1.4rem 1.6rem !important;
+    justify-content: flex-start !important;
+}
+
+.pack-card .pack-title {
+    margin: 0 0 1.3rem !important;
+}
+
+.pack-meta {
+    margin-top: 0 !important;
+    gap: 0.35rem !important;
+}
+
+.pack-heading {
+    width: 100%;
+    margin: 0 0 0.8rem;
+    text-align: center;
+
+    color: #a65f2e;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.pack-card {
+    min-height: 150px !important;
+    padding: 1.4rem 1.6rem !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pack-meta {
+    margin: 0 !important;
+}
