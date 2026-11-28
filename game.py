@@ -11020,25 +11020,33 @@ if not st.session_state.answered and hint_words:
                 if result is not None:
                     st.rerun()
 
-        if st.session_state.get("auth_user"):
-            st.caption(
-                "🔒 Покупка подсказок для зарегистрированных "
-                "игроков временно недоступна. "
-                "Мы обновляем систему сохранения монет."
-            )
-
         if st.session_state.coins >= HINT_COST:
             if st.button(
                 f"🪙 Посмотреть слова — {HINT_COST} монет",
                 width="stretch",
                 key=f"words_{st.session_state.question_index}",
-                disabled=bool(st.session_state.get("auth_user")),
+                disabled=bool(
+                    st.session_state.get("auth_user")
+                    and st.session_state.get("hint_payment_pending", False)
+                ),
             ):
-                st.session_state.coins -= HINT_COST
-                st.session_state.words_opened = True
+                if st.session_state.get("auth_user"):
+                    question_id = get_question_reward_id(
+                        st.session_state.selected_pack,
+                        question,
+                    )
 
-                autosave_progress()
-                st.rerun()
+                    result = request_secure_hint_purchase(question_id)
+
+                    if result is not None:
+                        autosave_progress()
+                        st.rerun()
+                else:
+                    st.session_state.coins -= HINT_COST
+                    st.session_state.words_opened = True
+
+                    autosave_progress()
+                    st.rerun()
         else:
             st.button(
                 "🪙 Недостаточно монет",
