@@ -963,3 +963,9 @@ label:focus-within:has(input:focus-visible) {
     border-color: #C45643 !important;
     color: #ffffff !important;
 }
+
+
+/* Убираем индикаторы выбора режима в Streamlit 1.67 */
+.st-key-selected_mode [data-testid="stRadioOption"] > div > div:first-child {
+    display: none !important;
+}
