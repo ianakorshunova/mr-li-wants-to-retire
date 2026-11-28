@@ -969,3 +969,14 @@ label:focus-within:has(input:focus-visible) {
 .st-key-selected_mode [data-testid="stRadioOption"] > div > div:first-child {
     display: none !important;
 }
+
+/* Более заметные уведомления об успехе */
+[data-testid="stAlertContentSuccess"] {
+    background-color: #E3F1E5 !important;
+    color: #285C38 !important;
+}
+
+[data-testid="stAlertContentSuccess"]
+[data-testid="stMarkdownContainer"] p {
+    color: #285C38 !important;
+}
