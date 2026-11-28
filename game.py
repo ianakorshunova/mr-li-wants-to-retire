@@ -10032,7 +10032,7 @@ if st.session_state.screen == "home":
 
     if not st.session_state.get("auth_user"):
         if st.button(
-            "🔐 Войти / Зарегистрироваться",
+            "🔐 Войти в аккаунт",
             width="stretch",
         ):
             st.session_state.screen = "auth"
@@ -10110,12 +10110,12 @@ if st.session_state.screen == "auth":
     with center_col:
         st.image("images/mr_li_neutral.png", width="stretch")
 
-    auth_tab, login_tab = st.tabs([
-        "📝 Регистрация",
-        "🔑 Вход",
-    ])
+    REGISTRATION_ENABLED = False
 
-    with auth_tab:
+    login_tab = st.tabs(["🔑 Вход"])[0]
+
+
+    if REGISTRATION_ENABLED:
         with st.form("registration_form"):
             register_email = st.text_input(
                 "Электронная почта",
