@@ -609,3 +609,336 @@ hr {
 .pack-meta {
     margin: 0 !important;
 }
+
+/* ===== GAME MODE SWITCHER ===== */
+
+/* Весь блок переключателя */
+.st-key-selected_mode {
+    width: 100%;
+}
+
+/* Контейнер с вариантами */
+.st-key-selected_mode [role="radiogroup"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 850px;
+    margin: 0 auto !important;
+    align-items: stretch;
+}
+
+/* Карточки */
+.st-key-selected_mode [role="radiogroup"] label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 82px;
+
+    padding: 18px 22px;
+    margin: 0 !important;
+
+    background: #fffaf3;
+    border: 2px solid #e7d9cb;
+    border-radius: 18px;
+
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+/* Скрываем стандартные radio-кружочки */
+.st-key-selected_mode [role="radiogroup"]
+input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+}
+
+.st-key-selected_mode [role="radiogroup"]
+[data-baseweb="radio"] > div:first-child {
+    display: none !important;
+}
+
+/* Центрируем текст */
+.st-key-selected_mode [role="radiogroup"]
+[data-testid="stMarkdownContainer"] {
+    width: 100%;
+    text-align: center;
+}
+
+.st-key-selected_mode [role="radiogroup"]
+[data-testid="stMarkdownContainer"] p {
+    margin: 0;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #684b3d;
+}
+
+/* Выбранный режим */
+.st-key-selected_mode [role="radiogroup"]
+label:has(input:checked) {
+    background: #f9e7d5;
+    border-color: #a85e32;
+    box-shadow: 0 3px 12px rgba(137, 77, 38, 0.10);
+}
+
+/* Наведение */
+.st-key-selected_mode [role="radiogroup"] label:hover {
+    border-color: #c98a60;
+}
+
+/* Фокус с клавиатуры — только при навигации клавишами */
+.st-key-selected_mode [role="radiogroup"]
+label:focus-within:has(input:focus-visible) {
+    outline: 2px solid #a85e32;
+    outline-offset: 3px;
+}
+
+/* Мобильные устройства */
+@media (max-width: 600px) {
+    .st-key-selected_mode [role="radiogroup"] {
+        grid-template-columns: 1fr !important;
+        max-width: 100%;
+    }
+
+    .st-key-selected_mode [role="radiogroup"] label {
+        min-height: 68px;
+        padding: 14px;
+    }
+}
+
+/* ===== PINYIN AFTER ANSWER ===== */
+
+.sentence-pinyin {
+    width: 100%;
+    margin: 0.8rem auto 1rem;
+    padding: 0;
+    text-align: center !important;
+    color: #806f64;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.welcome-section {
+    text-align: center;
+    margin: 24px auto 20px;
+}
+
+.welcome-section h2 {
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+.guest-note {
+    text-align: center;
+    color: #8A817B;
+    font-size: 0.875rem;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+
+/* Мобильная пара персонажей скрыта на компьютере */
+.mobile-hero-avatars {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-hero-avatars {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin: 8px auto 20px;
+    }
+
+    .mobile-hero-avatars img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 1px solid #e5cdb8;
+        background: #fffaf2;
+    }
+}
+
+
+/* Адаптивная шапка игрового экрана */
+
+.li-hero {
+    display: grid;
+    grid-template-columns: 1fr 4fr 1fr;
+    grid-template-areas: "left text right";
+    align-items: center;
+    gap: 24px;
+    margin: 32px 0 40px;
+}
+
+.li-hero-left {
+    grid-area: left;
+}
+
+.li-hero-right {
+    grid-area: right;
+}
+
+.li-hero-text {
+    grid-area: text;
+    text-align: center;
+}
+
+.li-hero-portrait img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #e5cdb8;
+    border-radius: 24px;
+    background: #fffaf2;
+}
+
+.li-hero-text h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.li-hero-text p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #806f65;
+    margin: 0;
+}
+
+.li-hero-mobile-avatars {
+    display: none;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 768px) {
+    .li-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "mobile"
+            "text";
+        gap: 18px;
+        margin: 16px 0 28px;
+    }
+
+    .li-hero-left,
+    .li-hero-right {
+        display: none;
+    }
+
+    .li-hero-mobile-avatars {
+        grid-area: mobile;
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .li-hero-mobile-avatars img {
+        width: 88px;
+        height: 88px;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 1px solid #e5cdb8;
+    }
+
+    .li-hero-text p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .pack-screen-title {
+        font-size: 1.5rem;
+    }
+
+    .li-hero-text h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+}
+
+.pack-screen-title {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+}
+
+.li-hero {
+    margin-top: 0.2rem;
+    margin-bottom: 0.8rem;
+    padding-top: 0;
+}
+
+.li-hero-text h1 {
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.li-hero-text p {
+    margin: 0.8rem 0 0 0;
+    line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+    .pack-screen-title {
+        font-size: 1.5rem;
+        line-height: 1.3;
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+    }
+
+    .stMainBlockContainer {
+        padding-top: 5rem !important;
+    }
+}
+
+/* Компактное завершение смены */
+.st-key-finish_early {
+    max-width: 440px;
+    margin: 0 auto !important;
+}
+
+.st-key-finish_early button {
+    min-height: 46px !important;
+    padding: 8px 16px !important;
+}
+
+/* Уменьшаем вертикальное расстояние перед кнопкой */
+.stElementContainer:has(.exit-shift-anchor) {
+    display: none;
+}
+
+.stElementContainer:has(.exit-shift-anchor)
+    + .stElementContainer {
+    margin-top: 0 !important;
+}
+
+/* Кнопка возвращения на главную */
+.st-key-back_home {
+    width: 100%;
+    max-width: 400px;
+}
+
+.st-key-back_home button {
+    width: 100%;
+}

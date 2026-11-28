@@ -3,5 +3,6 @@ __pycache__/
 .DS_Store
 .streamlit/secrets.toml
 .env
+.env.*
 .venv/
 venv/
