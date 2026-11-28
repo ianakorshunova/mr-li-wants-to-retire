@@ -970,9 +970,16 @@ label:focus-within:has(input:focus-visible) {
     display: none !important;
 }
 
-/* Более заметные уведомления об успехе */
-[data-testid="stAlertContentSuccess"] {
+
+/* Уведомления об успехе — единый зелёный фон */
+[data-testid="stAlertContainer"]:has(
+    [data-testid="stAlertContentSuccess"]
+) {
     background-color: #E3F1E5 !important;
+}
+
+[data-testid="stAlertContentSuccess"] {
+    background: transparent !important;
     color: #285C38 !important;
 }
 
