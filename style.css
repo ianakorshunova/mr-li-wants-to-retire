@@ -942,3 +942,24 @@ label:focus-within:has(input:focus-visible) {
 .st-key-back_home button {
     width: 100%;
 }
+
+
+/* ===== PRIMARY BUTTONS ===== */
+
+
+.stButton > button[kind="primary"] {
+    background-color: #D96B55 !important;
+    border-color: #D96B55 !important;
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"] p,
+.stButton > button[kind="primary"] span {
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #C45643 !important;
+    border-color: #C45643 !important;
+    color: #ffffff !important;
+}
