@@ -987,3 +987,12 @@ label:focus-within:has(input:focus-visible) {
 [data-testid="stMarkdownContainer"] p {
     color: #285C38 !important;
 }
+
+/* Пояснение под балансом монет */
+.menu-wallet .coin-note {
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #8A817B;
+}

@@ -10534,6 +10534,10 @@ if st.session_state.selected_pack is None:
         f"""
         <div class="menu-wallet">
             🪙 Монеты: <strong>{st.session_state.coins}</strong>
+            <div class="coin-note">
+                За каждый вопрос монеты начисляются только один раз.
+                Повторное прохождение помогает улучшить рекорд.
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
