@@ -157,6 +157,15 @@ def load_secure_economy(client, user_id):
         .execute()
     )
 
+    # Загружаем ранее купленные подсказки
+    hints_response = (
+        client.table("mr_li_hint_purchases")
+        .select("question_id")
+        .eq("user_id", str(user.id))
+        .not_.is_("question_id", "null")
+        .execute()
+    )
+
     return {
         "coins": wallet_response.data["coins"],
         "owned_cards": [
@@ -166,6 +175,10 @@ def load_secure_economy(client, user_id):
         "rewarded_questions": [
             reward["question_id"]
             for reward in rewards_response.data
+        ],
+        "purchased_hints": [
+            hint["question_id"]
+            for hint in hints_response.data
         ],
     }
 
@@ -264,12 +277,12 @@ def award_question_secure(
 
     return result.data[0]
 
-
 def spend_hint_secure(
     auth_client,
     server_client,
     user_id,
     operation_id,
+    question_id,
 ):
     """Списывает монеты за подсказку через Supabase."""
 
@@ -288,10 +301,11 @@ def spend_hint_secure(
     # Списание выполняется только в базе
     result = (
         server_client.rpc(
-            "mr_li_spend_hint",
+            "mr_li_spend_hint_v2",
             {
                 "p_user_id": str(user.id),
                 "p_operation_id": operation_id,
+                "p_question_id": question_id,
             },
         )
         .execute()

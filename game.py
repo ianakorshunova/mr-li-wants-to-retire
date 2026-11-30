@@ -9244,6 +9244,7 @@ DEFAULT_STATE = {
     "coins": STARTING_COINS,
     "rewarded_questions": [],
     "owned_cards": [],
+    "purchased_hints": [],
     "words_opened": False,
     "hint_operation_id": None,
     "hint_operation_question_id": None,
@@ -9443,6 +9444,10 @@ def apply_secure_economy(economy):
         economy["rewarded_questions"]
     )
 
+    st.session_state.purchased_hints = list(
+        economy["purchased_hints"]
+    )
+
 
 def load_combined_progress(client, user_id):
     """Загружает рекорды и защищённую экономику игрока."""
@@ -9489,6 +9494,7 @@ def load_combined_progress(client, user_id):
         "coins": economy["coins"],
         "owned_cards": economy["owned_cards"],
         "rewarded_questions": economy["rewarded_questions"],
+        "purchased_hints": economy["purchased_hints"],
     }
 
 def autosave_scores_only():
@@ -9775,7 +9781,18 @@ def apply_confirmed_hint_purchase(result):
         result
     )
 
+    question_id = st.session_state.get(
+        "hint_operation_question_id"
+    )
+
+    if not question_id:
+        raise ValueError("Не найден идентификатор оплаченного вопроса.")
+
     st.session_state.coins = new_balance
+
+    if question_id not in st.session_state.purchased_hints:
+        st.session_state.purchased_hints.append(question_id)
+
     st.session_state.words_opened = True
     st.session_state.hint_payment_pending = False
 
@@ -9828,6 +9845,7 @@ def request_secure_hint_purchase(question_id):
             get_server_client(),
             st.session_state.auth_user["id"],
             operation_id,
+            question_id,
         )
 
         return apply_confirmed_hint_purchase(result)
@@ -10253,7 +10271,12 @@ if st.session_state.screen == "auth":
                                     str(user.id),
                                 )
 
+                                purchased_hints = saved_progress["purchased_hints"]
+
                                 saved_progress = validate_game_save(saved_progress)
+
+                                saved_progress["purchased_hints"] = purchased_hints
+
 
                                 saved_subscription = load_subscription(
                                     st.session_state.supabase_client,
@@ -10311,6 +10334,9 @@ if st.session_state.screen == "auth":
                                                 st.session_state[field] = deepcopy(
                                                     saved_progress[field]
                                                 )
+                                st.session_state.purchased_hints = list(
+                                        saved_progress.get("purchased_hints", [])
+                                    )
 
                                 st.session_state.auth_user = {
                                     "id": str(user.id),
@@ -10998,8 +11024,17 @@ hint_words = [
 # Платная подсказка до ответа
 if not st.session_state.answered and hint_words:
 
-    if not st.session_state.words_opened:
+    question_id = get_question_reward_id(
+        st.session_state.selected_pack,
+        question,
+    )
 
+    hint_already_purchased = (
+        bool(st.session_state.get("auth_user"))
+        and question_id in st.session_state.get("purchased_hints", [])
+    )
+
+    if not st.session_state.words_opened:
 
         if (
             st.session_state.get("auth_user")
@@ -11020,7 +11055,16 @@ if not st.session_state.answered and hint_words:
                 if result is not None:
                     st.rerun()
 
-        if st.session_state.coins >= HINT_COST:
+        if hint_already_purchased:
+                if st.button(
+                    "🔍 Открыть купленную подсказку",
+                    width="stretch",
+                    key=f"owned_hint_{st.session_state.question_index}",
+                ):
+                    st.session_state.words_opened = True
+                    st.rerun()
+
+        elif st.session_state.coins >= HINT_COST:
             if st.button(
                 f"🪙 Посмотреть слова — {HINT_COST} монет",
                 width="stretch",
