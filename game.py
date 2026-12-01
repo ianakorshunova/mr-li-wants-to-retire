@@ -10036,6 +10036,27 @@ if st.session_state.screen == "home":
         unsafe_allow_html=True,
     )
 
+    st.markdown(
+        """
+        <div style="text-align: center; margin: 14px 0 26px;">
+            <a href="https://ianakorshunova.github.io/chinese-with-iana/"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="
+                   color: #9F603C;
+                   font-size: 17px;
+                   font-weight: 600;
+                   text-decoration: none;
+                   border-bottom: 1px solid #CDAA91;
+                   padding-bottom: 3px;
+               ">
+                📚 Китайский с Яной — об авторе и занятиях
+            </a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
     if st.session_state.get("auth_user"):
         if st.button(
             "🎮 Вернуться к игре",
