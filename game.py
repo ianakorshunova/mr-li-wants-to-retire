@@ -9896,6 +9896,12 @@ def reset_answer_state():
     st.session_state.selected_index = None
 
 def start_pack(pack_id):
+    if st.session_state.get("hint_payment_pending", False):
+        st.warning(
+            "Сначала нужно подтвердить предыдущую "
+            "покупку подсказки."
+        )
+        return
 
     if PACKS[pack_id].get("price", 0) > 0:
         if not st.session_state.get("auth_user"):
@@ -10358,9 +10364,9 @@ if st.session_state.screen == "auth":
                         st.error(f"Не удалось войти: {error}")
 
     st.caption(
-        "После подтверждения электронной почты "
-        "вы сможете войти в свой аккаунт. "
-        "Сохранение игрового прогресса подключим следующим этапом."
+        "Личный аккаунт позволяет сохранять игровой прогресс "
+        "в облаке. Сейчас аккаунты создаются вручную. "
+        "Бесплатные смены доступны без регистрации."
     )
 
     st.stop()
@@ -10741,12 +10747,6 @@ if st.session_state.selected_pack is None:
                                 "Не удалось завершить покупку. "
                                 "Проверьте баланс и подписку."
                             )
-
-                    if st.session_state.get("auth_user"):
-                        st.caption(
-                            "🔒 Покупка наборов временно недоступна. "
-                            "Мы обновляем систему игровых монет."
-                        )
 
                 else:
                     st.button(
