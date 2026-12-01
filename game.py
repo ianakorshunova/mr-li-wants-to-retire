@@ -10785,6 +10785,26 @@ if st.session_state.selected_pack is None:
         st.session_state.show_collection = True
         st.rerun()
 
+    st.markdown(
+        """
+        <div style="text-align: center; margin: 20px 0 10px;">
+            <a href="https://t.me/iana_korshunova"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="
+                   color: #9F603C;
+                   font-size: 15px;
+                   font-weight: 500;
+                   text-decoration: none;
+                   border-bottom: 1px solid #CDAA91;
+                   padding-bottom: 3px;
+               ">
+                🐛 Нашли ошибку в задании? Напишите автору
+            </a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # COLLECTIBLE CARDS — SHOP PREVIEW
 
